@@ -1,6 +1,6 @@
 {
   "name": "dsh-office-tools",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "type": "module",
   "license": "MIT",
   "description": "Local Excel, Word and PowerPoint editing through a bundled Office-MCP server, with DSH skills and downloadable files.",
@@ -27,7 +27,7 @@
   },
   "engines": {
     "node": ">=24.9.0",
-    "dsh": "0.2.2-rc.4"
+    "dsh": "0.2.2-rc.4 || 0.2.2-rc.5"
   },
   "scripts": {
     "setup": "node scripts/setup.js",
@@ -38,10 +38,10 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-tools": "0.2.2-rc.4",
-    "@deepseek-ai/dsh-skill": "0.2.2-rc.4",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.4 || 0.2.2-rc.5",
+    "@deepseek-ai/dsh-skill": "0.2.2-rc.4 || 0.2.2-rc.5",
     "@deepseek-ai/schemastery": "~3.19.0",
-    "@deepseek-ai/dsh-sandbox": "0.2.2-rc.4"
+    "@deepseek-ai/dsh-sandbox": "0.2.2-rc.4 || 0.2.2-rc.5"
   },
   "dsh": {
     "client": {
@@ -54,9 +54,9 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-system-prompt": "0.2.2-rc.4",
-    "@deepseek-ai/dsh-tools": "0.2.2-rc.4",
-    "@deepseek-ai/dsh-skill": "0.2.2-rc.4",
-    "@deepseek-ai/dsh-sandbox": "0.2.2-rc.4"
+    "@deepseek-ai/dsh-system-prompt": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-skill": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-sandbox": "0.2.2-rc.5"
   }
 }

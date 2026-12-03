@@ -1,8 +1,15 @@
 # DSH Office Tools
 
-Standalone plugin for DeepSeek Harness 0.2.2-rc.4. Install from this GitHub repository using DSH Plugins, or `dsh plugin --profile web add <repository-url> --config.ignore-scripts=true`.
+Office Tools 0.1.7 supports DeepSeek Harness 0.2.2-rc.4 and 0.2.2-rc.5 with Node.js 24.9 or newer. Run these commands in a POSIX shell to install the tagged package and provision its Python runtime in a fresh web profile.
 
-The plugin bundles the [gawirable/office-mcp](https://github.com/gawirable/office-mcp) server based on commit `cf210cb6581f33cf3ceb57cf1defff4fc58d050b`. It exposes 47 real MCP editing tools through the public DSH tools registry, adds an `office-excel` workflow through the public skill registry, and provides `office_present` for downloadable attachments. No Harness source modifications, old installation paths or external tool plugins are required.
+```sh
+dsh plugin --profile web add 'github:averyjohnkucan-arch/dsh-office-tools#v0.1.7' --config.ignore-scripts=true
+node "${DSH_HOME:-$HOME/.dsh}/profiles/web/node_modules/dsh-office-tools/scripts/setup.js"
+```
+
+On any platform, **Settings → Office Tools** also installs the Office runtime. Setup downloads Python dependencies for the bundled Office-MCP server. Office Tools uses no model weights. Tool Manager builds with registered-skill search keep the Office editing tools and all three skills behind `tool_selection` by default. Their equivalent saved settings are `{"version":3,"tools":{}}`.
+
+The plugin bundles the [gawirable/office-mcp](https://github.com/gawirable/office-mcp) server at commit `cf210cb6581f33cf3ceb57cf1defff4fc58d050b`. It registers 47 MCP tools with DSH, including 43 Excel, Word and PowerPoint editing tools. It also registers three skills, `office-excel`, `office-word-editing` and `office-pptx-editing`. Use `office_present` to attach finished files.
 
 ## Stock Office tools
 

@@ -1,4 +1,8 @@
-# DSH compatibility — 0.1.5
+# DSH compatibility — 0.1.7
+
+Office Tools 0.1.7 accepts Harness 0.2.2-rc.4 and 0.2.2-rc.5. Both the host engine constraint and the DSH peer dependencies name these versions. Development dependencies track RC5. To reproduce a clean installation and provision the separate Python runtime, use the tagged installation commands in the README.
+
+## 0.1.5
 
 The Office status action now returns a JSON object accepted by the Harness tool dispatcher. The menu also returns the editing tool names. Both forms run through the RC4 tool execution pipeline in the regression test.
 
