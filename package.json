@@ -27,7 +27,7 @@
   },
   "engines": {
     "node": ">=24.9.0",
-    "dsh": "0.2.2-rc.4 || 0.2.2-rc.5"
+    "dsh": "*"
   },
   "scripts": {
     "setup": "node scripts/setup.js",
@@ -37,17 +37,19 @@
     "@modelcontextprotocol/client": "2.2.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-tools": "0.2.2-rc.4 || 0.2.2-rc.5",
-    "@deepseek-ai/dsh-skill": "0.2.2-rc.4 || 0.2.2-rc.5",
-    "@deepseek-ai/schemastery": "~3.19.0",
-    "@deepseek-ai/dsh-sandbox": "0.2.2-rc.4 || 0.2.2-rc.5"
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/dsh-skill": "*",
+    "@deepseek-ai/schemastery": "*",
+    "@deepseek-ai/dsh-sandbox": "*"
   },
   "dsh": {
     "client": {
       "platform": "web",
       "immediately": true,
-      "inject": ["@deepseek-ai/dsh-client-ui-settings"]
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
     },
     "bundle": {
       "patch": "./cordis.patch.yml"
