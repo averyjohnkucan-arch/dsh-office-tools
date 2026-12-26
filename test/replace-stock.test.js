@@ -54,3 +54,32 @@ test('RC4 assembles chat prompts while the Office preset replacement is active',
   assert.deepEqual(updates[1].plugins, [stock, present]);
   assert.equal(ctx.tools.checkGuards({ name: 'office_render' }), undefined);
 });
+
+test('supports Cordis 4.2 fiber.update when fiber.restart is absent', async () => {
+  const raw = { id: 'standard', plugins: [stock, present] };
+  const calls = [];
+  let hook;
+  const preset = {
+    entry: { options: { name: '@deepseek-ai/dsh-agent-preset' } },
+    config: raw,
+    uid: 2,
+    update: async (cfg, forced) => {
+      calls.push({ forced, plugins: hook.call(preset, preset, () => cfg).plugins });
+    },
+  };
+  const fakeCtx = {
+    on: (_ev, fn) => {
+      hook = fn;
+      return () => { hook = (_c, next) => next(); };
+    },
+    tools: { guard: () => () => {} },
+    registry: new Map([['preset', { fibers: [preset] }]]),
+  };
+  const restore = await replaceStockOffice(fakeCtx);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].forced, true);
+  assert.deepEqual(calls[0].plugins, [present]);
+  await restore();
+  assert.equal(calls.length, 2);
+  assert.deepEqual(calls[1].plugins, [stock, present]);
+});
